@@ -1,9 +1,8 @@
-@"
-__pycache__/
+﻿__pycache__/
 *.py[cod]
 *.so
 
-# Virtual envs
+# Virtual environments
 .venv/
 venv/
 env/
@@ -27,4 +26,3 @@ Thumbs.db
 *.lib
 *.pt
 *.pkl
-"@ | Out-File -Encoding UTF8 .gitignore
