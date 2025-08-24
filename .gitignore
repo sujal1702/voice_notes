@@ -1,0 +1,30 @@
+@"
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual envs
+.venv/
+venv/
+env/
+voice_notes_env/
+traffic_env/
+
+# Django files
+db.sqlite3
+*.log
+media/
+staticfiles/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large binaries
+*.dll
+*.lib
+*.pt
+*.pkl
+"@ | Out-File -Encoding UTF8 .gitignore

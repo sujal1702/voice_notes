@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">🎙️ Voice to Notes</h2>
+  
+  <!-- Upload Audio -->
+  <form method="POST" enctype="multipart/form-data" class="mb-4">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="audio" class="form-label">Upload Audio File</label>
+      <input type="file" name="audio" id="audio" accept="audio/*" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Convert</button>
+  </form>
+
+  {% if transcript %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">Transcript</h5>
+      <p class="card-text">{{ transcript }}</p>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if summary %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">Summary</h5>
+      <p class="card-text">{{ summary }}</p>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if pdf %}
+ <a href="{{ pdf }}" class="btn btn-success" download>📥 Download Summary PDF</a>
+ {% endif %}
+</div>
+{% endblock %}

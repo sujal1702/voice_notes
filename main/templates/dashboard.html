@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4 text-center">
+  <h2 class="mb-3">📊 Dashboard</h2>
+
+  <div class="card shadow-sm p-4 mb-4">
+    <h4>Total Notes: <span class="text-primary">{{ notes_count }}</span></h4>
+    <a href="{% url 'view_notes' %}" class="btn btn-outline-primary mt-3">📒 View My Notes</a>
+  </div>
+
+  <div class="card shadow-sm p-4">
+    <h4>Quick Actions</h4>
+    <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
+      <a href="{% url 'voice_to_notes' %}" class="btn btn-success">🎤 Voice to Notes</a>
+      <a href="{% url 'notes_to_voice' %}" class="btn btn-warning">🗣 Notes to Voice</a>
+      <a href="{% url 'save_note' %}" class="btn btn-info">✍ Add Note</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

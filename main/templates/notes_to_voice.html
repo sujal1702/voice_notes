@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">📝 Notes to Voice</h2>
+
+  <form method="POST" class="mb-4">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="notes" class="form-label">Enter Notes</label>
+      <textarea name="notes" id="notes" class="form-control" rows="5" required>{{ request.POST.notes }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="language" class="form-label">Select Language</label>
+      <select name="language" id="language" class="form-control">
+        <option value="en" {% if selected_lang == "en" %}selected{% endif %}>English</option>
+        <option value="hi" {% if selected_lang == "hi" %}selected{% endif %}>Hindi</option>
+        <option value="kn" {% if selected_lang == "kn" %}selected{% endif %}>Kannada</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="speed" class="form-label">Voice Speed</label>
+      <select name="speed" id="speed" class="form-control">
+        <option value="normal">Normal</option>
+        <option value="slow">Slow</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Convert to Audio</button>
+  </form>
+
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  {% if audio %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">Generated Audio</h5>
+      <audio controls autoplay>
+        <source src="{{ audio }}" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+<script>
+document.querySelector('form').addEventListener('submit', function(event) {
+  const textArea = document.getElementById('notesText');
+  if (!textArea.value.trim()) {
+    event.preventDefault();  // Stop form submission
+    alert('Please enter some text to convert.');
+  }
+});
+</script>
+

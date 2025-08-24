@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4 text-center">📒 Your Notes</h1>
+
+    {% if notes %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for note in notes %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ note.title }}</h5>
+                            <p class="card-text">{{ note.content }}</p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            Created: {{ note.created_at|date:"M d, Y H:i" }}
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <a href="{% url 'export_pdf' note.id %}" class="btn btn-sm btn-outline-success">📄 PDF</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            No notes available.
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-5">
+        <a href="{% url 'dashboard' %}" class="btn btn-primary">⬅ Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
